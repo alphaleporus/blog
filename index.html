@@ -1,0 +1,56 @@
+---
+layout: default
+title: Gaurav Sharma
+---
+<section class="hero wrap">
+  <img class="hero-avatar" src="https://github.com/alphaleporus.png?size=240" alt="" onerror="this.remove()" width="96" height="96">
+  <div>
+    <h1>Gaurav Sharma</h1>
+    <p class="hero-bio">Final-year computer engineering student in Pune and GSoC 2026 contributor with <a href="https://alphaleporus.github.io/gsoc-2026-gprmax/">gprMax</a>. I write here when I've built something and measured it. Right now that's mostly AI agents and security.</p>
+    <p class="pills">
+      <a class="pill" href="https://github.com/alphaleporus" rel="me noopener">GitHub</a>
+      <a class="pill" href="https://www.linkedin.com/in/alphaleporus/" rel="me noopener">LinkedIn</a>
+      <a class="pill" href="https://x.com/alphaleporus" rel="me noopener">X</a>
+    </p>
+  </div>
+</section>
+
+<section id="writing" class="wrap section">
+  <h2 class="section-title">Writing</h2>
+  {% for post in site.posts %}
+    {% if forloop.first %}
+    <a class="feature" href="{{ post.url | relative_url }}">
+      {% if post.image %}<img src="{{ post.image | relative_url }}" alt="" loading="lazy">{% endif %}
+      <div class="feature-body">
+        {% if post.tags %}<p class="eyebrow">{{ post.tags | join: ' · ' }}</p>{% endif %}
+        <h3>{{ post.title }}</h3>
+        <p>{{ post.description }}</p>
+        <span class="date">{{ post.date | date: "%-d %B %Y" }}</span>
+      </div>
+    </a>
+    {% else %}
+    <a class="row" href="{{ post.url | relative_url }}">
+      <span class="date">{{ post.date | date: "%-d %b %Y" }}</span>
+      <span class="row-title">{{ post.title }}</span>
+    </a>
+    {% endif %}
+  {% endfor %}
+</section>
+
+<section id="projects" class="wrap section">
+  <h2 class="section-title">Projects</h2>
+  <div class="cards">
+    <a class="card" href="https://github.com/alphaleporus/agentgate-demo">
+      <p class="eyebrow">AI security</p>
+      <h3>agentgate-demo</h3>
+      <p>A toy email agent, a prompt injection, and a policy gate between the model and its tools. 45 logged runs on Qwen2.5 7B.</p>
+      <span class="card-link">Code and logs &rarr;</span>
+    </a>
+    <a class="card" href="https://alphaleporus.github.io/gsoc-2026-gprmax/">
+      <p class="eyebrow">Google Summer of Code 2026</p>
+      <h3>marimo for gprMax</h3>
+      <p>Six reactive marimo notebooks and four tested Python modules for ground-penetrating radar simulation.</p>
+      <span class="card-link">Final report &rarr;</span>
+    </a>
+  </div>
+</section>
