@@ -1,0 +1,299 @@
+---
+---
+
+@import "{{ site.theme }}";
+
+/* ---- palette ---------------------------------------------------------- */
+:root {
+  --ink:        #24292f;
+  --ink-soft:   #57606a;
+  --rule:       #e6eaef;
+  --accent:     #1a7f5a;
+  --accent-dim: #e8f3ee;
+  --amber:      #b8860b;
+  --amber-dim:  #fdf6e3;
+  --panel:      #f8fafb;
+}
+
+/* ---- header ----------------------------------------------------------- */
+/* Same palette as the GSoC report, without the photo. */
+.page-header {
+  background-image: linear-gradient(135deg, #081a20 0%, #0a3a30 100%);
+  padding: 4rem 1rem 3.2rem;
+}
+.project-name {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+}
+.project-tagline {
+  opacity: 0.9;
+  font-weight: 300;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.4);
+}
+.btn { backdrop-filter: blur(3px); }
+
+/* ---- body ------------------------------------------------------------- */
+.main-content {
+  color: var(--ink);
+  font-size: 1.05rem;
+  line-height: 1.62;
+}
+.main-content h2 {
+  color: var(--accent);
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 0.35rem;
+  margin-top: 2.6rem;
+}
+.main-content h3 {
+  color: var(--ink);
+  font-size: 1.18rem;
+  margin-top: 2rem;
+}
+.main-content hr {
+  border: 0;
+  border-top: 1px solid var(--rule);
+  margin: 2.6rem 0;
+}
+
+/* ---- meta strip under the header -------------------------------------- */
+.meta {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  /* Cayman gives dd a bottom margin, which makes each row taller than its
+     label and leaves the two out of line. Aligning first baselines and
+     zeroing the margins puts the label level with its value. */
+  align-items: baseline;
+  gap: 0.7rem 1.4rem;
+  margin: 0 0 2rem;
+  padding: 1.2rem 1.4rem;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  font-size: 0.96rem;
+  line-height: 1.5;
+}
+.main-content .meta dt {
+  margin: 0;
+  padding: 0;
+  font-weight: 600;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+.main-content .meta dd { margin: 0; padding: 0; }
+@media (max-width: 34rem) {
+  .meta { grid-template-columns: 1fr; gap: 0.15rem; }
+  .main-content .meta dd { margin-bottom: 0.7rem; }
+}
+
+/* ---- social links, inside the metadata panel -------------------------- */
+.meta dd.social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  align-items: center;
+}
+.meta dd.social a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--ink-soft);
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: color 0.15s ease;
+}
+.meta dd.social a:hover { color: var(--accent); text-decoration: none; }
+.meta dd.social svg {
+  width: 15px;
+  height: 15px;
+  fill: currentColor;
+  flex: 0 0 auto;
+  opacity: 0.75;
+}
+.meta dd.social a:hover svg { opacity: 1; }
+
+/* ---- logo row --------------------------------------------------------- */
+.logos {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 2.6rem;
+  margin: 0 0 1.8rem;
+  padding: 0.4rem 0 1.6rem;
+  border-bottom: 1px solid var(--rule);
+}
+/* Selector must beat `.main-content img`, which otherwise puts a border,
+   a radius and a shadow around each mark. */
+.main-content .logos img {
+  display: block;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  /* Height alone leaves three marks of very different visual weight, so
+     both dimensions are capped and each is fitted inside the same box. */
+  max-height: 34px;
+  max-width: 190px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  opacity: 0.88;
+}
+@media (max-width: 42rem) {
+  .logos { gap: 1.6rem; }
+  .main-content .logos img { max-height: 26px; max-width: 130px; }
+}
+
+/* ---- headline numbers ------------------------------------------------- */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.9rem;
+  margin: 2rem 0;
+}
+.stat {
+  padding: 1rem 0.8rem;
+  background: var(--accent-dim);
+  border-radius: 8px;
+  text-align: center;
+}
+.stat b {
+  display: block;
+  font-size: 1.65rem;
+  line-height: 1.1;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.stat span {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+@media (max-width: 42rem) {
+  .stats { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ---- figures ---------------------------------------------------------- */
+.main-content img {
+  display: block;
+  margin: 1.6rem auto 0.7rem;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(16, 24, 32, 0.07);
+  max-width: 100%;
+}
+/* the italic paragraph straight after an image is its caption */
+.main-content p > em:only-child {
+  display: block;
+  margin: 0 auto 2rem;
+  max-width: 46rem;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+  line-height: 1.55;
+  text-align: center;
+}
+
+/* ---- tables ----------------------------------------------------------- */
+.main-content table {
+  display: table;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  margin: 1.4rem 0;
+}
+.main-content table th {
+  background: var(--panel);
+  border-bottom: 2px solid var(--rule);
+  text-align: left;
+}
+.main-content table td { border-bottom: 1px solid var(--rule); }
+.main-content table tr:nth-child(even) { background: transparent; }
+.main-content table tr:last-child td { border-bottom: 0; }
+
+/* ---- code ------------------------------------------------------------- */
+.main-content code {
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 0.12em 0.36em;
+  font-size: 0.88em;
+}
+.main-content pre {
+  background: #0f1b21;
+  border: 0;
+  border-radius: 8px;
+  padding: 1.1rem 1.2rem;
+}
+.main-content pre code { background: transparent; border: 0; color: #d7e3e8; }
+
+/* ---- callout for the honest-limits note ------------------------------- */
+.main-content blockquote {
+  border-left: 3px solid var(--amber);
+  background: var(--amber-dim);
+  color: var(--ink);
+  padding: 0.9rem 1.2rem;
+  border-radius: 0 6px 6px 0;
+  margin: 1.6rem 0;
+}
+.main-content blockquote p:last-child { margin-bottom: 0; }
+
+/* ---- animated figures get a touch more presence ----------------------- */
+.main-content img[src$=".gif"] {
+  box-shadow: 0 2px 10px rgba(16, 24, 32, 0.13);
+}
+
+/* the terminal screenshot has its own dark frame already */
+.main-content img[src$="tests.png"] {
+  border-color: #2a3439;
+}
+
+/* ---- contact row ------------------------------------------------------ */
+.contact {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1.4rem;
+  margin: 3rem 0 0.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+.contact .who { font-weight: 600; color: var(--ink); }
+.contact a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--ink-soft);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+.contact a:hover { color: var(--accent); text-decoration: none; }
+.contact svg {
+  width: 17px;
+  height: 17px;
+  fill: currentColor;
+  flex: none;
+}
+@media (max-width: 34rem) {
+  .contact { gap: 1rem; font-size: 0.9rem; }
+}
+
+/* ---- footer ----------------------------------------------------------- */
+.site-footer { border-top: 1px solid var(--rule); }
+
+/* ---- hand-drawn diagram ------------------------------------------------ */
+.diagram { margin: 1.6rem 0 0.4rem; }
+.diagram svg { width: 100%; height: auto; display: block; }
+.diagram svg text { font-family: "Patrick Hand", "Chalkboard SE", "Comic Neue", cursive; }
+
+/* ---- byline and post list ---------------------------------------------- */
+.byline { color: var(--ink-soft); font-size: 0.95rem; margin-top: -0.4rem; }
+.posts { list-style: none; padding-left: 0; }
+.posts li { margin-bottom: 1.4rem; }
+.posts .date { color: var(--ink-soft); font-size: 0.9rem; display: block; }

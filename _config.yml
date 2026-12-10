@@ -1,0 +1,16 @@
+title: Gaurav Sharma
+description: Notes on things I build and measure. Right now, mostly AI agents and security.
+theme: jekyll-theme-cayman
+show_downloads: false
+
+# absolute_url needs both of these, or link previews on LinkedIn lose the image.
+url: https://alphaleporus.github.io
+baseurl: /blog
+
+permalink: /:title/
+author: Gaurav Sharma
+twitter:
+  username: alphaleporus
+  card: summary_large_image
+exclude:
+  - README.md
