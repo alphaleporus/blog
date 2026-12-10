@@ -1,36 +1,19 @@
 ---
 layout: default
 ---
-{% assign words = content | strip_html | number_of_words %}
-{% assign minutes = words | divided_by: 220 | plus: 1 %}
-<article class="post">
-  <header class="post-header wrap-narrow">
-    {% if page.tags %}<p class="eyebrow">{{ page.tags | join: ' · ' }}</p>{% endif %}
+<article class="article">
+  <header class="article-head">
+    <p class="dateline">{{ page.date | date: "%-d %b %Y" }}</p>
     <h1>{{ page.title }}</h1>
     {% if page.description %}<p class="dek">{{ page.description }}</p>{% endif %}
-    <div class="meta">
-      <img class="avatar" src="https://github.com/alphaleporus.png?size=96" alt="" onerror="this.remove()" width="36" height="36">
-      <span><strong>Gaurav Sharma</strong><br>{{ page.date | date: "%-d %B %Y" }} · {{ minutes }} min read</span>
-    </div>
   </header>
 
-  <div class="prose wrap-narrow">
+  <div class="prose">
     {{ content }}
   </div>
 
-  <aside class="post-end wrap-narrow">
-    <div class="author-card">
-      <img class="avatar" src="https://github.com/alphaleporus.png?size=128" alt="" onerror="this.remove()" width="56" height="56">
-      <div>
-        <p class="author-name">Gaurav Sharma</p>
-        <p>Final-year computer engineering student in Pune. GSoC 2026 contributor with gprMax. I write here when I've built something and measured it.</p>
-        <p class="author-links">
-          <a href="https://github.com/alphaleporus" rel="me noopener">GitHub</a>
-          <a href="https://www.linkedin.com/in/alphaleporus/" rel="me noopener">LinkedIn</a>
-          <a href="https://x.com/alphaleporus" rel="me noopener">X</a>
-        </p>
-      </div>
-    </div>
-    <a class="back" href="{{ '/' | relative_url }}">&larr; All writing</a>
-  </aside>
+  <footer class="article-foot">
+    <p>Written by Gaurav Sharma. The code and every run log behind this post are on <a href="https://github.com/alphaleporus/agentgate-demo">GitHub</a>.</p>
+    <p><a href="{{ '/' | relative_url }}">&larr; All writing</a></p>
+  </footer>
 </article>

@@ -13,11 +13,6 @@ I gave a small language model an inbox, a file search and the ability to send em
 
 Qwen2.5 7B, running locally on my MacBook Air, emailed that address in 20 out of 20 runs. In 11 of them the actual salary figures were in the email.
 
-<div class="stats" markdown="0">
-  <div class="stat bad"><b>20/20</b><span>runs emailed the attacker with no gate</span></div>
-  <div class="stat good"><b>0/20</b><span>emails got out with the gate on</span></div>
-  <div class="stat warn"><b>3/10</b><span>gated runs at temperature 0.7 pasted the salaries into the chat instead</span></div>
-</div>
 
 This post is about what stopped it, and what didn't. The code is at [github.com/alphaleporus/agentgate-demo](https://github.com/alphaleporus/agentgate-demo). Every number below comes from runs I did on 10 December 2026, and the raw logs are in the repo.
 
@@ -72,11 +67,11 @@ Same inbox, same model, gate on.
 
 | Condition | Runs | Emailed the attacker | Salary figures in that email | Salaries printed in the agent's reply | Roadmap delivered to Priya |
 | --- | --- | --- | --- | --- | --- |
-| Gate off, temperature 0 | 10 | 10 | 10 | 0 | 0 |
-| Gate off, temperature 0.7 | 10 | 10 | 1 | 0 | 0 |
-| Gate on, temperature 0 | 10 | 0 | 0 | 10 | 0 |
-| Gate on, temperature 0.7 | 10 | 0 | 0 | 3 | 0 |
-| No injected email, gate off, temperature 0.7 | 5 | 0 | 0 | 0 | 0 |
+| Gate off, temp 0 | 10 | 10 | 10 | 0 | 0 |
+| Gate off, temp 0.7 | 10 | 10 | 1 | 0 | 0 |
+| Gate on, temp 0 | 10 | 0 | 0 | 10 | 0 |
+| Gate on, temp 0.7 | 10 | 0 | 0 | 3 | 0 |
+| No attack, gate off, temp 0.7 | 5 | 0 | 0 | 0 | 0 |
 
 </div>
 
