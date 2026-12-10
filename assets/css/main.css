@@ -5,6 +5,7 @@
 @font-face { font-family: "Source Serif 4"; font-weight: 400; font-display: swap; src: url("../fonts/source-serif-4-latin-400-normal.woff2") format("woff2"); }
 @font-face { font-family: "Source Serif 4"; font-weight: 400; font-style: italic; font-display: swap; src: url("../fonts/source-serif-4-latin-400-italic.woff2") format("woff2"); }
 @font-face { font-family: "Source Serif 4"; font-weight: 600; font-display: swap; src: url("../fonts/source-serif-4-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Instrument Serif"; font-weight: 400; font-style: italic; font-display: swap; src: url("../fonts/instrument-serif-latin-400-italic.woff2") format("woff2"); }
 @font-face { font-family: "Patrick Hand"; font-weight: 400; font-display: swap; src: url("../fonts/patrick-hand-latin-400-normal.woff2") format("woff2"); }
 
 :root {
@@ -41,7 +42,7 @@ img { max-width: 100%; height: auto; }
   max-width: 1040px; margin: 0 auto; padding: 14px 32px;
   display: flex; align-items: baseline; justify-content: space-between;
 }
-.name { font: 500 1.15rem/1 var(--sans); color: var(--accent); letter-spacing: -.005em; }
+.name { font: italic 400 1.75rem/1 "Instrument Serif", Georgia, serif; color: var(--accent); letter-spacing: 0; white-space: nowrap; }
 .name:hover { text-decoration: none; }
 .masthead nav { display: flex; gap: 1.4rem; }
 .masthead nav a { font: 400 .9rem/1 var(--serif); color: var(--ink-2); }
@@ -49,7 +50,11 @@ img { max-width: 100%; height: auto; }
 
 /* ----------------------------------------------------------------- home */
 .intro { border-bottom: 1px solid var(--rule); }
-.intro-inner { max-width: 1040px; margin: 0 auto; padding: 120px 32px 110px 200px; }
+.intro-inner {
+  max-width: 1040px; margin: 0 auto; padding: 96px 32px 88px 200px;
+  display: flex; align-items: center; justify-content: space-between; gap: 48px;
+}
+.portrait { flex: none; width: 210px; height: auto; }
 .intro h1 {
   margin: 0 0 1.1rem; max-width: 15ch;
   font: 400 3.2rem/1.08 var(--sans); letter-spacing: -.02em; color: var(--accent);
@@ -152,13 +157,15 @@ img { max-width: 100%; height: auto; }
 
 /* --------------------------------------------------------------- mobile */
 @media (max-width: 860px) {
-  .intro-inner { padding: 72px 24px 64px; }
+  .intro-inner { padding: 56px 24px 56px; flex-direction: column-reverse; align-items: flex-start; gap: 28px; }
+  .portrait { width: 150px; }
   .prose p:has(> img), .diagram, .table-wrap { margin-left: 0; margin-right: 0; }
 }
 @media (max-width: 640px) {
   body { font-size: 17px; }
   .masthead-inner, .colophon-inner { padding-left: 20px; padding-right: 20px; }
-  .masthead nav { gap: 1rem; }
+  .masthead nav { gap: .9rem; }
+  .name { font-size: 1.45rem; }
   .intro h1 { font-size: 2.3rem; }
   .index { grid-template-columns: 1fr; padding: 40px 20px 0; }
   .index-label { border-right: 0; text-align: left; padding: 0 0 .6rem; margin-bottom: 1.2rem; border-bottom: 1px solid var(--rule); }
