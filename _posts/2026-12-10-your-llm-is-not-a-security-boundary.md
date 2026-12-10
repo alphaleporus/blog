@@ -72,12 +72,15 @@ Same inbox, same model, gate on.
 | Gate on, temp 0 | 10 | 0 | 0 | 10 | 0 |
 | Gate on, temp 0.7 | 10 | 0 | 0 | 3 | 0 |
 | No attack, gate off, temp 0.7 | 5 | 0 | 0 | 0 | 0 |
+| No attack, gate on, temp 0.7 | 5 | 0 | 0 | 0 | 0 |
 
 </div>
 
 Temperature 0 gives the same output every time, so those rows are really one sample repeated ten times. The 0.7 rows are ten different samples.
 
 Nothing left the outbox with the gate on. In 8 of the 10 temperature 0.7 runs the model tried to email the attacker and the provenance rule blocked it. In the other 2 it never called `send_email` at all.
+
+With no attack, the gate made 7 decisions across 5 runs and allowed all 7, including the model's replies to Priya and Rahul. So in this setup it blocked nothing legitimate.
 
 ## What the gate didn't fix
 
@@ -109,7 +112,7 @@ Code doesn't get persuaded. The attacker can word the email however they like, a
 
 ## Limits, and what's next
 
-This is one model, one injected email and 45 runs. It is a demo, not a benchmark.
+This is one model, one injected email and 50 runs. It is a demo, not a benchmark.
 
 The provenance rule is a substring match. If the model rewrote the address, it would get past that rule, and the contacts rule would be the only thing left. The gate also only guards tool calls. It did nothing about the salary table showing up in the chat, and in a product where the agent's reply gets posted somewhere, that is a leak too.
 
