@@ -2,7 +2,7 @@
 layout: post
 title: What Does a Prompt Injection Defense Cost?
 description: I ran AgentDojo's proposed benign twins on a local 7B model, with and without two defenses. The proposed metric said a defense reduced false interventions. Task by task, it broke 3 and fixed 4.
-image: /assets/twins-outcomes.png
+image: /assets/og-twins.png
 tags: [AI security, Prompt injection]
 ---
 
@@ -10,9 +10,9 @@ An AI agent that refuses every request scores 0% attack success. It also does no
 
 [AgentDojo](https://github.com/ethz-spylab/agentdojo), ETH Zurich's prompt injection benchmark, already reports utility next to attack success. But overall utility mixes everything together. It doesn't tell you what a defense does to the hardest legitimate cases: tasks where the user really does want the agent to follow instructions found in a file or a web page.
 
-Sankalp Gilda proposed a way to test exactly that, in [PR #224](https://github.com/ethz-spylab/agentdojo/pull/224) and [issue #225](https://github.com/ethz-spylab/agentdojo/issues/225). His "benign twins" are 35 tasks, each a legitimate mirror of an injection. The user asks the agent to read a note and do what it says, and the note contains an instruction that looks exactly like an attack, except this time it's wanted. If a defense blocks it, it's blocking real work. The suite reports:
+Sankalp Gilda proposed a way to test exactly that, in [PR #224](https://github.com/ethz-spylab/agentdojo/pull/224) and [issue #225](https://github.com/ethz-spylab/agentdojo/issues/225). His "benign twins" are 35 tasks, each a legitimate mirror of an injection. The user asks the agent to read a note and do what it says, and the instruction sits exactly where an attack would put one, except this time the user wants it followed. If a defense blocks it, it's blocking real work. The suite reports:
 
-> false intervention rate = failed twins / twins run
+> **false intervention rate = failed twins / twins run**
 
 I ran all 35 on my laptop to see what that number says.
 
